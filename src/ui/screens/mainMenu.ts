@@ -24,6 +24,10 @@ export function mountMainMenu(root: HTMLElement, opts: MenuOptions): () => void 
   const q = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector(sel) as T;
   const state = { players: 4, seed: randomMapSeed() };
 
+  q('.build-info').textContent = `v${__APP_VERSION__} · Built ${new Date(__BUILD_TIME__).toLocaleString(undefined, {
+    year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short',
+  })}`;
+
   if (opts.onContinue) {
     const btn = q<HTMLButtonElement>('#m-continue');
     btn.hidden = false;
@@ -63,7 +67,7 @@ export const MENU_BACKGROUND = '<div class="stars"></div><div class="sun"></div>
 export const MENU_HEADING = '<header class="m-title"><div class="kicker">◢ HEX WARFARE ◣</div><h1 class="title">NEON<br>DOMINION</h1></header>';
 
 const MENU_HTML = `
-<div class="menu">
+<div class="menu solo-menu">
   ${MENU_BACKGROUND}
   <div class="menu-col">
     ${MENU_HEADING}
@@ -81,5 +85,6 @@ const MENU_HTML = `
     </div>
     <button id="m-continue" class="continue" hidden>▶ CONTINUE SAVED GAME</button>
     <button id="start" class="primary start">START ▸</button>
+    <footer class="build-info"></footer>
   </div>
 </div>`;

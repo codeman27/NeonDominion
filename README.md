@@ -4,6 +4,12 @@ Neon Dominion is a turn-based hex strategy game built with TypeScript and Vite. 
 
 Maps use the same mobile-style rotation on all screen sizes, including previews, solo games, multiplayer setup/gameplay and Map Lab.
 
+## Offline solo play
+
+Open the deployed app online at least once and allow it time to finish loading before going offline. The app caches its files for later launches, and solo games can be started or continued without a connection. Browser storage must remain available; clearing site data removes the offline files and saved games. Multiplayer requires a connection.
+
+The bottom of the solo menu shows the app version and build date/time in your device's time zone. When an update is ready, a banner offers to reload into it; finish or save any uncommitted moves first. **Later** dismisses the banner for the current session. A waiting update can also activate after all open app tabs close.
+
 ## Friends
 
 For accounts created on this device, open **Manage Account > Account Settings** to reveal your masked NSEC below Public Identity, then select it or use **Copy NSEC**. Anyone with this private key can log in as you. The key is hidden again when you close Account Settings or leave the account screen. Restore access on another device using **Log In With NSEC**. Imported keys stay memory-only by default. Opt into **Remember on this device** to keep an imported login across refreshes: this stores the NSEC unencrypted in that site's browser storage, so use it only on a trusted device. **Disconnect** deletes that site's remembered NSEC. Browser-signer accounts must be backed up in their signer.

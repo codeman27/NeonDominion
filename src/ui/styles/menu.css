@@ -17,6 +17,7 @@
 .menu .horizon { position: absolute; left: 0; right: 0; top: 33%; height: 2px; background: var(--cyan); box-shadow: 0 0 16px 3px var(--cyan); }
 
 .menu-col { position: relative; height: 100%; max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; padding: calc(28px + var(--safe-t)) 18px calc(18px + var(--safe-b)); }
+.menu .build-info { flex: none; text-align: center; color: var(--dim); font-size: 10px; user-select: text; }
 .menu .m-title { text-align: center; }
 .menu .kicker { font: 500 9px var(--display); letter-spacing: .5em; color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
 .menu .title { margin: 6px 0 0; font: 900 italic 46px/.95 var(--display); letter-spacing: .03em;
@@ -105,4 +106,80 @@
   .menu .adv small { font-size: 13px; margin-top: 8px; }
   .menu .start { height: 64px; font-size: 24px; letter-spacing: .35em; border-radius: 18px; }
   .menu .continue { height: 54px; font: 700 16px var(--display); letter-spacing: .25em; }
+}
+
+@media (max-width: 699px) and (max-height: 800px) {
+  .solo-menu .menu-col { gap: 7px; padding: calc(12px + var(--safe-t)) 12px calc(8px + var(--safe-b)); }
+  .solo-menu .title { font-size: 32px; }
+  .solo-menu .m-card { padding: 9px; gap: 7px; }
+  .solo-menu .m-prev { height: clamp(35px, calc(100dvh - 465px - var(--safe-t) - var(--safe-b)), 150px); }
+  .solo-menu .start { height: 50px; }
+  .solo-menu .continue { height: 42px; flex: none; }
+  .solo-menu:has(.adv[open]) .m-prev { height: 35px; }
+}
+
+@media (max-width: 375px) and (min-height: 801px) {
+  .solo-menu .title { font-size: 46px; }
+}
+
+@media (max-width: 499px) and (max-height: 540px) {
+  .solo-menu .menu-col { gap: 4px; padding-top: calc(8px + var(--safe-t)); }
+  .solo-menu .kicker { display: none; }
+  .solo-menu .title { font-size: 25px; }
+  .solo-menu .m-card { gap: 4px; }
+  .solo-menu .start { height: 44px; }
+  .solo-menu .continue { height: 40px; }
+  .solo-menu:has(.adv[open]) .m-prev { height: 28px; }
+}
+
+@media (min-width: 700px) and (max-height: 1000px), (min-width: 500px) and (max-height: 550px) {
+  .solo-menu .menu-col {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto; align-content: center; gap: 10px 24px;
+    max-width: 1300px; padding: calc(12px + var(--safe-t)) 24px calc(30px + var(--safe-b));
+  }
+  .solo-menu .m-title, .solo-menu .continue, .solo-menu .start { grid-column: 1; }
+  .solo-menu .build-info { position: absolute; bottom: calc(8px + var(--safe-b)); left: 0; right: 0; }
+  .solo-menu .m-card { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: center; padding: 12px; gap: 8px; }
+  .solo-menu .title { font-size: clamp(36px, 7vh, 68px); }
+  .solo-menu .m-prev { height: clamp(35px, calc(100dvh - 310px - var(--safe-t) - var(--safe-b)), 200px); }
+  .solo-menu:has(.adv[open]) .m-prev { height: clamp(35px, calc(100dvh - 400px - var(--safe-t) - var(--safe-b)), 200px); }
+}
+
+@media (min-width: 960px) and (min-height: 1001px) and (max-height: 1150px) {
+  .solo-menu:has(.adv[open]) .m-prev { height: 140px; }
+}
+
+@media (min-width: 500px) and (max-height: 550px) {
+  .solo-menu .kicker { font: 500 9px var(--display); }
+  .solo-menu .title { font-size: 36px; }
+  .solo-menu .seg button { padding: 7px; font: 700 12px var(--display); }
+  .solo-menu .lbl { font: 700 10px var(--display); }
+  .solo-menu .stepper button { width: 38px; height: 38px; font: 700 20px var(--display); }
+  .solo-menu .stepper b { width: 40px; font: 900 26px var(--display); }
+  .solo-menu .dots { gap: clamp(3px, 1vw, 8px); }
+  .solo-menu .dots span { width: clamp(18px, 3.2vw, 26px); height: clamp(18px, 3.2vw, 26px); font: 700 8px var(--display); }
+  .solo-menu .m-stats { font-size: 11px; }
+  .solo-menu .adv summary { font: 700 10px var(--display); }
+  .solo-menu .start { height: 50px; font-size: 16px; }
+  .solo-menu .continue { height: 42px; font-size: 11px; }
+}
+
+@media (min-width: 500px) and (max-width: 599px) and (max-height: 550px) {
+  .solo-menu .lbl { letter-spacing: .1em; }
+  .solo-menu .stepper { gap: 1px; }
+  .solo-menu .stepper button { width: 32px; }
+  .solo-menu .stepper b { width: 25px; }
+}
+
+@media (min-width: 500px) and (max-height: 350px) {
+  .solo-menu .kicker { display: none; }
+  .solo-menu .title { font-size: 28px; }
+  .solo-menu .m-card { padding: 8px; gap: 4px; }
+  .solo-menu .seg button { padding: 4px; }
+  .solo-menu .stepper button { width: 34px; height: 34px; }
+  .solo-menu .adv input { margin-top: 4px; padding: 6px 8px; }
+  .solo-menu .adv small { margin-top: 4px; }
+  .solo-menu:has(.adv[open]) .m-prev { height: 28px; }
+  .solo-menu .reroll { padding: 4px 8px; }
 }
